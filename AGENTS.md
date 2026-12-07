@@ -68,6 +68,8 @@ Mọi thiết kế, cài đặt, thuật toán, sơ đồ UML/ERD, giao diện v
    - Tuân thủ kiến trúc ASP.NET MVC 5 (Routing, Controller, ActionResult, Data Annotations, Entity Framework, Razor View, `[Authorize]` / Session phân quyền).
 5. **Thiết kế Web** (`markdown_docs/Thiết kế Web/` | gốc: `Thiết kế Web/`)
    - Tuân thủ nguyên tắc bố cục HTML5, CSS3, Responsive Web Design (hỗ trợ tốt trên màn hình điện thoại), điều hướng rõ ràng và trải nghiệm người dùng.
+6. **Phân tích và Thiết kế Hệ thống Thông tin** (`markdown_docs/Phân tích thiết kế hệ thống thông tin/` | gốc: `Phân tích thiết kế hệ thống thông tin/`)
+   - Áp dụng quy trình xác định yêu cầu, phân tích tĩnh/động theo UML (Use Case, Class, Sequence, Activity) và kỹ thuật hướng cấu trúc (BFD, DFD, ERD).
 
 ---
 
