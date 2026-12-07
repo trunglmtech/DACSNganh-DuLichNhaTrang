@@ -1,0 +1,28 @@
+# Visual Studio / ASP.NET MVC / .NET
+.vs/
+bin/
+obj/
+packages/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.mdf
+*.ldf
+
+# OS & Office temp files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Tài liệu giáo trình môn cơ sở ngành (giữ cục bộ, không đẩy lên GitHub)
+Cơ sở dữ liệu/
+Cấu trúc dữ liệu và giải thuật/
+Lập trình hướng đối tượng/
+Phát triển ứng dụng Web/
+Thiết kế Web/
+markdown_docs/
