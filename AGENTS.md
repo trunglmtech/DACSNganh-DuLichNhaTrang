@@ -16,6 +16,7 @@
 - **Quản lý mã nguồn:** Git / GitHub.
 
 > **Quy tắc cứng:** Không tự ý chuyển sang công nghệ, ngôn ngữ hoặc CSDL ngoài stack đã chốt ở trên.
+> **Nguyên tắc đơn giản & dễ vấn đáp:** Giữ thiết kế ở mức cơ bản, gọn gàng, không cầu kỳ (không dùng design pattern phức tạp hay thuật toán quá nâng cao để sinh viên dễ hiểu và tự tin trình bày phản biện). CSDL giữ đúng 3 bảng cốt lõi `Users`, `Categories`, `Places` (chuẩn 3NF); thuật toán tự cài giữ 3 thuật toán cơ bản nhất: **Linear Search**, **Binary Search**, **MergeSort** (trong 1 lớp `PlaceAlgorithms.cs`, đối chứng với `LINQ` / `Array.BinarySearch`).
 
 ---
 
@@ -62,7 +63,7 @@ Mọi thiết kế, cài đặt, thuật toán, sơ đồ UML/ERD, giao diện v
    - Áp dụng mô hình thực thể – kết hợp (ER/ERD), chuyển sang lược đồ quan hệ chuẩn 1NF–3NF, ràng buộc toàn vẹn (PK, FK, CHECK, UNIQUE), SQL Server T-SQL và đánh Index.
 2. **Cấu trúc dữ liệu và giải thuật** (`markdown_docs/Cấu trúc dữ liệu và giải thuật/` | gốc: `Cấu trúc dữ liệu và giải thuật/`)
    - Áp dụng tư duy thuật toán tìm kiếm, sắp xếp, phân tích độ phức tạp (như B-Tree Index $O(\log n)$, tìm kiếm/lọc dữ liệu, phân trang) vào thiết kế truy vấn và xử lý dữ liệu.
-   - **Quy tắc tự cài lõi thuật toán:** Sinh viên tự cài đặt lõi các thuật toán quan trọng (tìm kiếm, sắp xếp, cây cân bằng/bảng băm, Top-K) bằng C# trong tầng `Algorithms/`; chỉ sử dụng thư viện chuẩn (.NET/LINQ) để **đối chứng tính đúng đắn và so sánh hiệu năng (benchmark)**.
+   - **Quy tắc tự cài lõi thuật toán:** Sinh viên tự cài đặt lõi 3 thuật toán cơ bản (**Linear Search**, **Binary Search**, **MergeSort**) bằng C# trong một lớp gọn `Algorithms/PlaceAlgorithms.cs`; chỉ sử dụng thư viện chuẩn (.NET/LINQ) để **đối chứng tính đúng đắn và so sánh thời gian chạy (`Stopwatch`)**.
 3. **Lập trình hướng đối tượng (C# & UML)** (`markdown_docs/Lập trình hướng đối tượng/` | gốc: `Lập trình hướng đối tượng/`)
    - Áp dụng đóng gói, kế thừa, đa hình, thiết kế lớp/Entity/ViewModel chuẩn C#, và vẽ sơ đồ Use Case, Class/ERD đúng ký pháp UML (`OOAD_with_UML.pdf`).
 4. **Phát triển ứng dụng Web (ASP.NET MVC)** (`markdown_docs/Phát triển ứng dụng Web/` | gốc: `Phát triển ứng dụng Web/`)
