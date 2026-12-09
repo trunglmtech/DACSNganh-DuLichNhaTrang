@@ -1,0 +1,103 @@
+@model NhaTrangTravel.Models.Place
+@{
+    ViewBag.Title = Model.PlaceName;
+    var relatedPlaces = ViewBag.RelatedPlaces as IEnumerable<NhaTrangTravel.Models.Place>;
+}
+
+<section class="page-banner">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+            <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <a href="@Url.Action("Index", "Places")">Địa điểm</a>
+            <span aria-hidden="true">/</span>
+            <span>@Model.PlaceName</span>
+        </nav>
+        <h1>@Model.PlaceName</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="detail-layout">
+        <div class="detail-media">
+            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : Model.ImageUrl)"
+                 alt="@Model.PlaceName" />
+        </div>
+
+        <div class="detail-info">
+            @if (Model.Category != null)
+            {
+                <a class="detail-category" href="@Url.Action("Index", "Places", new { categoryId = Model.CategoryId })">
+                    @Model.Category.CategoryName
+                </a>
+            }
+
+            <h2>Thông tin địa điểm</h2>
+            <dl class="detail-meta">
+                <div>
+                    <dt>Địa chỉ</dt>
+                    <dd>@Model.Address</dd>
+                </div>
+                <div>
+                    <dt>Mã địa điểm</dt>
+                    <dd>#@Model.PlaceId</dd>
+                </div>
+                <div>
+                    <dt>Ngày cập nhật</dt>
+                    <dd>@Model.CreatedAt.ToString("dd/MM/yyyy")</dd>
+                </div>
+            </dl>
+
+            <div class="detail-description">
+                <h3>Giới thiệu chi tiết</h3>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="detail-actions">
+                <a href="@Url.Action("Index", "Places")" class="btn btn-primary">&larr; Quay lại danh sách</a>
+                @if (Model.Category != null)
+                {
+                    <a href="@Url.Action("Index", "Places", new { categoryId = Model.CategoryId })" class="btn btn-secondary">
+                        Xem thêm mục @Model.Category.CategoryName
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (relatedPlaces != null && relatedPlaces.Any())
+{
+    <section class="section container">
+        <div class="section-header">
+            <h2>Địa điểm cùng danh mục</h2>
+            <p>Gợi ý thêm các điểm đến nổi bật khác thuộc nhóm @(Model.Category != null ? Model.Category.CategoryName : "này")</p>
+        </div>
+
+        <div class="place-grid">
+            @foreach (var item in relatedPlaces)
+            {
+                <article class="place-card">
+                    <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
+                        <img src="@(string.IsNullOrWhiteSpace(item.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : item.ImageUrl)"
+                             alt="@item.PlaceName"
+                             loading="lazy" />
+                    </a>
+                    <div class="place-body">
+                        <h3>
+                            <a class="place-title-link" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
+                                @item.PlaceName
+                            </a>
+                        </h3>
+                        <p class="place-address">@item.Address</p>
+                        <div class="place-footer">
+                            <a class="btn-link" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
+                                Xem chi tiết &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+}

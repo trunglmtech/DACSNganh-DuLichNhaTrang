@@ -13,10 +13,18 @@
                 <span class="brand-badge">NT</span>
                 <span>Du lịch Nha Trang</span>
             </a>
-            <nav class="main-nav" aria-label="Điều hướng chính">
+            <button type="button"
+                    id="navToggle"
+                    class="nav-toggle"
+                    aria-label="Mở menu điều hướng"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+                &#9776;
+            </button>
+            <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
                 <a href="@Url.Action("Index", "Home")">Trang chủ</a>
-                <a href="#danh-muc">Danh mục</a>
-                <a href="#dia-diem">Địa điểm</a>
+                <a href="@Url.Action("Index", "Places")">Địa điểm</a>
+                <a href="@Url.Action("Index", "Home")#danh-muc">Danh mục</a>
             </nav>
         </div>
     </header>
@@ -31,5 +39,7 @@
             <p class="footer-note">ASP.NET MVC 5 &bull; Entity Framework 6 &bull; SQL Server</p>
         </div>
     </footer>
+
+    <script src="@Url.Content("~/Scripts/site.js")"></script>
 </body>
 </html>

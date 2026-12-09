@@ -11,13 +11,22 @@
         <p class="hero-subtitle">
             Cổng thông tin giới thiệu danh lam thắng cảnh, bãi biển, di tích văn hóa và ẩm thực đặc sắc tại Nha Trang.
         </p>
+
+        @using (Html.BeginForm("Index", "Places", FormMethod.Get, new { @class = "hero-search" }))
+        {
+            <input type="text"
+                   name="keyword"
+                   placeholder="Tìm kiếm địa điểm du lịch Nha Trang..."
+                   aria-label="Tìm kiếm địa điểm" />
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        }
     </div>
 </section>
 
 <section id="danh-muc" class="section container">
     <div class="section-header">
         <h2>Danh mục nổi bật</h2>
-        <p>Phân loại các điểm đến đặc trưng tại Nha Trang</p>
+        <p>Chọn nhanh danh mục để xem các điểm đến phù hợp</p>
     </div>
 
     @if (categories != null && categories.Any())
@@ -25,10 +34,10 @@
         <div class="category-grid">
             @foreach (var category in categories)
             {
-                <article class="category-card">
+                <a class="category-card category-link" href="@Url.Action("Index", "Places", new { categoryId = category.CategoryId })">
                     <h3>@category.CategoryName</h3>
                     <p>@category.Description</p>
-                </article>
+                </a>
             }
         </div>
     }
@@ -39,9 +48,12 @@
 </section>
 
 <section id="dia-diem" class="section container">
-    <div class="section-header">
-        <h2>Địa điểm du lịch tiêu biểu</h2>
-        <p>Hiển thị từ SQL Server và sắp xếp theo thời gian mới nhất bằng thuật toán MergeSort</p>
+    <div class="section-header section-header-row">
+        <div>
+            <h2>Địa điểm du lịch tiêu biểu</h2>
+            <p>Hiển thị từ SQL Server và sắp xếp theo thời gian mới nhất bằng thuật toán MergeSort</p>
+        </div>
+        <a href="@Url.Action("Index", "Places")" class="btn btn-secondary">Xem tất cả địa điểm</a>
     </div>
 
     @if (Model != null && Model.Any())
@@ -50,7 +62,7 @@
             @foreach (var place in Model)
             {
                 <article class="place-card">
-                    <div class="place-thumb">
+                    <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
                         <img src="@(string.IsNullOrWhiteSpace(place.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : place.ImageUrl)"
                              alt="@place.PlaceName"
                              loading="lazy" />
@@ -58,11 +70,20 @@
                         {
                             <span class="place-badge">@place.Category.CategoryName</span>
                         }
-                    </div>
+                    </a>
                     <div class="place-body">
-                        <h3>@place.PlaceName</h3>
+                        <h3>
+                            <a class="place-title-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
+                                @place.PlaceName
+                            </a>
+                        </h3>
                         <p class="place-address">@place.Address</p>
                         <p class="place-desc">@place.Description</p>
+                        <div class="place-footer">
+                            <a class="btn-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
+                                Xem chi tiết &rarr;
+                            </a>
+                        </div>
                     </div>
                 </article>
             }
