@@ -14,6 +14,7 @@
     <RootNamespace>NhaTrangTravel</RootNamespace>
     <AssemblyName>NhaTrangTravel</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <CodePage>65001</CodePage>
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <MvcBuildViews>false</MvcBuildViews>

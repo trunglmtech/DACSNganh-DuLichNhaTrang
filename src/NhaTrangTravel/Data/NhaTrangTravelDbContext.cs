@@ -4,7 +4,7 @@ using NhaTrangTravel.Models;
 namespace NhaTrangTravel.Data
 {
     /// <summary>
-    /// DbContext Entity Framework 6 kết nối CSDL NhaTrangTravelDb (3 bảng chuẩn 3NF).
+    /// DbContext Entity Framework 6 kết nối CSDL NhaTrangTravel_DACS (3 bảng chuẩn 3NF).
     /// </summary>
     public class NhaTrangTravelDbContext : DbContext
     {
