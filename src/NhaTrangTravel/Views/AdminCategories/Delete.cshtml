@@ -1,0 +1,58 @@
+@model NhaTrangTravel.Models.Category
+@{
+    ViewBag.Title = "Xác nhận xóa danh mục";
+    int placeCount = Model.Places != null ? Model.Places.Count : 0;
+}
+
+<section class="page-banner">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+            <a href="@Url.Action("Index", "AdminCategories")">Quản trị Danh mục</a>
+            <span aria-hidden="true">/</span>
+            <span>Xóa #@Model.CategoryId</span>
+        </nav>
+        <h1>Xác nhận xóa danh mục</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="form-card">
+        @if (placeCount > 0)
+        {
+            <div class="alert alert-danger">
+                Không thể xóa danh mục <strong>@Model.CategoryName</strong> vì đang có <strong>@placeCount</strong> địa điểm tham chiếu (ràng buộc khóa ngoại <code>FK_Places_Categories</code>).
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                Bạn có chắc chắn muốn xóa danh mục <strong>@Model.CategoryName</strong> không? Thao tác này không thể hoàn tác.
+            </div>
+        }
+
+        <dl class="detail-meta">
+            <div>
+                <dt>Mã danh mục</dt>
+                <dd>#@Model.CategoryId</dd>
+            </div>
+            <div>
+                <dt>Tên danh mục</dt>
+                <dd>@Model.CategoryName</dd>
+            </div>
+            <div>
+                <dt>Số địa điểm liên kết</dt>
+                <dd>@placeCount</dd>
+            </div>
+        </dl>
+
+        @using (Html.BeginForm("Delete", "AdminCategories", new { id = Model.CategoryId }, FormMethod.Post, new { @class = "form-actions" }))
+        {
+            @Html.AntiForgeryToken()
+            if (placeCount == 0)
+            {
+                <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+            }
+            <a href="@Url.Action("Index", "AdminCategories")" class="btn btn-secondary">Quay lại</a>
+        }
+    </div>
+</section>

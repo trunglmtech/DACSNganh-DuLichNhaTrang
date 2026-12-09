@@ -1,0 +1,45 @@
+@model NhaTrangTravel.Models.Place
+@{
+    ViewBag.Title = "Xác nhận xóa địa điểm";
+}
+
+<section class="page-banner">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+            <a href="@Url.Action("Index", "AdminPlaces")">Quản trị Địa điểm</a>
+            <span aria-hidden="true">/</span>
+            <span>Xóa #@Model.PlaceId</span>
+        </nav>
+        <h1>Xác nhận xóa địa điểm</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="form-card">
+        <div class="alert alert-danger">
+            Bạn có chắc chắn muốn xóa địa điểm <strong>@Model.PlaceName</strong> không? Thao tác này không thể hoàn tác.
+        </div>
+
+        <dl class="detail-meta">
+            <div>
+                <dt>Mã địa điểm</dt>
+                <dd>#@Model.PlaceId</dd>
+            </div>
+            <div>
+                <dt>Danh mục</dt>
+                <dd>@(Model.Category != null ? Model.Category.CategoryName : "—")</dd>
+            </div>
+            <div>
+                <dt>Địa chỉ</dt>
+                <dd>@Model.Address</dd>
+            </div>
+        </dl>
+
+        @using (Html.BeginForm("Delete", "AdminPlaces", new { id = Model.PlaceId }, FormMethod.Post, new { @class = "form-actions" }))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+            <a href="@Url.Action("Index", "AdminPlaces")" class="btn btn-secondary">Hủy</a>
+        }
+    </div>
+</section>

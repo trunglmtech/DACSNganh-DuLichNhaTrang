@@ -25,6 +25,19 @@
                 <a href="@Url.Action("Index", "Home")">Trang chủ</a>
                 <a href="@Url.Action("Index", "Places")">Địa điểm</a>
                 <a href="@Url.Action("Index", "Home")#danh-muc">Danh mục</a>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="@Url.Action("Index", "AdminPlaces")">Quản trị</a>
+                    using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "nav-logout-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="nav-logout-btn">Đăng xuất</button>
+                    }
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                }
             </nav>
         </div>
     </header>

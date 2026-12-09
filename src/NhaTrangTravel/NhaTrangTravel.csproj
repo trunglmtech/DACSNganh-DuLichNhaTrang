@@ -79,6 +79,9 @@
     <Compile Include="Algorithms\PlaceAlgorithms.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminCategoriesController.cs" />
+    <Compile Include="Controllers\AdminPlacesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\PlacesController.cs" />
     <Compile Include="Data\NhaTrangTravelDbContext.cs" />
@@ -86,10 +89,12 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\LoginViewModel.cs" />
     <Compile Include="Models\Place.cs" />
     <Compile Include="Models\PlaceListViewModel.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\AdminAuthorizeAttribute.cs" />
     <Compile Include="Security\PasswordHasher.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -100,6 +105,15 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\AdminCategories\Create.cshtml" />
+    <Content Include="Views\AdminCategories\Delete.cshtml" />
+    <Content Include="Views\AdminCategories\Edit.cshtml" />
+    <Content Include="Views\AdminCategories\Index.cshtml" />
+    <Content Include="Views\AdminPlaces\Create.cshtml" />
+    <Content Include="Views\AdminPlaces\Delete.cshtml" />
+    <Content Include="Views\AdminPlaces\Edit.cshtml" />
+    <Content Include="Views\AdminPlaces\Index.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Places\Index.cshtml" />
     <Content Include="Views\Places\Details.cshtml" />

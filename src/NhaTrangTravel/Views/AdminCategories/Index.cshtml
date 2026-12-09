@@ -1,0 +1,68 @@
+@model IEnumerable<NhaTrangTravel.Models.Category>
+@{
+    ViewBag.Title = "Quản trị Danh mục";
+}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Quản trị Danh mục địa điểm</h1>
+        <p>Quản lý các nhóm danh mục và bảo vệ ràng buộc khóa ngoại với bảng Địa điểm.</p>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="admin-toolbar">
+        <div class="admin-tabs">
+            <a href="@Url.Action("Index", "AdminPlaces")" class="btn btn-secondary">Quản lý Địa điểm</a>
+            <a href="@Url.Action("Index", "AdminCategories")" class="btn btn-primary">Quản lý Danh mục</a>
+        </div>
+        <a href="@Url.Action("Create", "AdminCategories")" class="btn btn-primary">+ Thêm danh mục mới</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên danh mục</th>
+                    <th>Mô tả</th>
+                    <th>Số địa điểm</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>#@category.CategoryId</td>
+                            <td><strong>@category.CategoryName</strong></td>
+                            <td>@category.Description</td>
+                            <td>@(category.Places != null ? category.Places.Count : 0)</td>
+                            <td class="table-actions">
+                                <a href="@Url.Action("Edit", "AdminCategories", new { id = category.CategoryId })" class="btn btn-sm btn-primary">Sửa</a>
+                                <a href="@Url.Action("Delete", "AdminCategories", new { id = category.CategoryId })" class="btn btn-sm btn-danger">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">Chưa có danh mục nào.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,60 @@
+@model NhaTrangTravel.Models.Place
+@{
+    ViewBag.Title = "Chỉnh sửa địa điểm";
+}
+
+<section class="page-banner">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+            <a href="@Url.Action("Index", "AdminPlaces")">Quản trị Địa điểm</a>
+            <span aria-hidden="true">/</span>
+            <span>Chỉnh sửa #@Model.PlaceId</span>
+        </nav>
+        <h1>Chỉnh sửa địa điểm: @Model.PlaceName</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="form-card">
+        @using (Html.BeginForm("Edit", "AdminPlaces", new { id = Model.PlaceId }, FormMethod.Post, new { @class = "admin-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.CategoryId, "Danh mục")
+                @Html.DropDownList("CategoryId", null, "-- Chọn danh mục --", new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.CategoryId, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.PlaceName)
+                @Html.TextBoxFor(m => m.PlaceName, new { @class = "form-control", required = "required", maxlength = "150" })
+                @Html.ValidationMessageFor(m => m.PlaceName, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Address)
+                @Html.TextBoxFor(m => m.Address, new { @class = "form-control", required = "required", maxlength = "250" })
+                @Html.ValidationMessageFor(m => m.Address, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.ImageUrl)
+                @Html.TextBoxFor(m => m.ImageUrl, new { @class = "form-control", maxlength = "500" })
+                @Html.ValidationMessageFor(m => m.ImageUrl, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Description)
+                @Html.TextAreaFor(m => m.Description, 5, 40, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Cập nhật địa điểm</button>
+                <a href="@Url.Action("Index", "AdminPlaces")" class="btn btn-secondary">Quay lại</a>
+            </div>
+        }
+    </div>
+</section>

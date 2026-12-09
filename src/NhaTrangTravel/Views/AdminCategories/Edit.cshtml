@@ -1,0 +1,42 @@
+@model NhaTrangTravel.Models.Category
+@{
+    ViewBag.Title = "Chỉnh sửa danh mục";
+}
+
+<section class="page-banner">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+            <a href="@Url.Action("Index", "AdminCategories")">Quản trị Danh mục</a>
+            <span aria-hidden="true">/</span>
+            <span>Chỉnh sửa #@Model.CategoryId</span>
+        </nav>
+        <h1>Chỉnh sửa danh mục: @Model.CategoryName</h1>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="form-card">
+        @using (Html.BeginForm("Edit", "AdminCategories", new { id = Model.CategoryId }, FormMethod.Post, new { @class = "admin-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.CategoryName)
+                @Html.TextBoxFor(m => m.CategoryName, new { @class = "form-control", required = "required", maxlength = "100" })
+                @Html.ValidationMessageFor(m => m.CategoryName, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Description)
+                @Html.TextAreaFor(m => m.Description, 4, 40, new { @class = "form-control", maxlength = "500" })
+                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "field-validation-error" })
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Cập nhật danh mục</button>
+                <a href="@Url.Action("Index", "AdminCategories")" class="btn btn-secondary">Quay lại</a>
+            </div>
+        }
+    </div>
+</section>
