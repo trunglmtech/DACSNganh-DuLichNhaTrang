@@ -1,0 +1,75 @@
+@model IEnumerable<NhaTrangTravel.Models.Place>
+@{
+    ViewBag.Title = "Khám phá Nha Trang";
+    var categories = ViewBag.Categories as IEnumerable<NhaTrangTravel.Models.Category>;
+}
+
+<section class="hero">
+    <div class="container">
+        <span class="hero-tag">Hòn ngọc Biển Đông</span>
+        <h1>Khám phá vẻ đẹp thành phố biển Nha Trang</h1>
+        <p class="hero-subtitle">
+            Cổng thông tin giới thiệu danh lam thắng cảnh, bãi biển, di tích văn hóa và ẩm thực đặc sắc tại Nha Trang.
+        </p>
+    </div>
+</section>
+
+<section id="danh-muc" class="section container">
+    <div class="section-header">
+        <h2>Danh mục nổi bật</h2>
+        <p>Phân loại các điểm đến đặc trưng tại Nha Trang</p>
+    </div>
+
+    @if (categories != null && categories.Any())
+    {
+        <div class="category-grid">
+            @foreach (var category in categories)
+            {
+                <article class="category-card">
+                    <h3>@category.CategoryName</h3>
+                    <p>@category.Description</p>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="empty-state">Chưa có danh mục nào trong cơ sở dữ liệu.</p>
+    }
+</section>
+
+<section id="dia-diem" class="section container">
+    <div class="section-header">
+        <h2>Địa điểm du lịch tiêu biểu</h2>
+        <p>Hiển thị từ SQL Server và sắp xếp theo thời gian mới nhất bằng thuật toán MergeSort</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="place-grid">
+            @foreach (var place in Model)
+            {
+                <article class="place-card">
+                    <div class="place-thumb">
+                        <img src="@(string.IsNullOrWhiteSpace(place.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : place.ImageUrl)"
+                             alt="@place.PlaceName"
+                             loading="lazy" />
+                        @if (place.Category != null)
+                        {
+                            <span class="place-badge">@place.Category.CategoryName</span>
+                        }
+                    </div>
+                    <div class="place-body">
+                        <h3>@place.PlaceName</h3>
+                        <p class="place-address">@place.Address</p>
+                        <p class="place-desc">@place.Description</p>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="empty-state">Chưa có địa điểm nào trong cơ sở dữ liệu.</p>
+    }
+</section>

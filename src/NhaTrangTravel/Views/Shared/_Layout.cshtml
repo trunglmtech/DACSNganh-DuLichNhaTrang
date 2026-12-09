@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Du lịch Nha Trang</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="@Url.Action("Index", "Home")">
+                <span class="brand-badge">NT</span>
+                <span>Du lịch Nha Trang</span>
+            </a>
+            <nav class="main-nav" aria-label="Điều hướng chính">
+                <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+                <a href="#danh-muc">Danh mục</a>
+                <a href="#dia-diem">Địa điểm</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>Website Quảng bá Du lịch Nha Trang</strong> — Đồ án Cơ sở Ngành CNTT</p>
+            <p class="footer-note">ASP.NET MVC 5 &bull; Entity Framework 6 &bull; SQL Server</p>
+        </div>
+    </footer>
+</body>
+</html>
