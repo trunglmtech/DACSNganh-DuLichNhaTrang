@@ -13,6 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\NhaTrangTravel\NhaTrangTravel.csproj" />
   </ItemGroup>
 
