@@ -1,9 +1,12 @@
-@model NhaTrangTravel.Models.Place
+@model NhaTrangTravel.Models.PlaceDetailViewModel
 @{
-    ViewBag.Title = Model.PlaceName;
-    var relatedPlaces = ViewBag.RelatedPlaces as IEnumerable<NhaTrangTravel.Models.Place>;
-    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.png");
-    string heroImg = string.IsNullOrWhiteSpace(Model.ImageUrl) ? fallbackImage : Model.ImageUrl;
+    var place = Model.Place;
+    ViewBag.Title = place.PlaceName;
+    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.jpg");
+    string heroImg = string.IsNullOrWhiteSpace(place.ImageUrl) ? fallbackImage : place.ImageUrl;
+    var gallery = Model.GalleryImages != null && Model.GalleryImages.Any()
+        ? Model.GalleryImages
+        : new List<string> { heroImg };
 }
 
 <section class="page-banner page-banner--editorial" style="background-image: url('@heroImg');">
@@ -14,58 +17,80 @@
             <span aria-hidden="true">/</span>
             <a href="@Url.Action("Index", "Places")">Điểm đến</a>
             <span aria-hidden="true">/</span>
-            <span>@Model.PlaceName</span>
+            <span>@place.PlaceName</span>
         </nav>
-        @if (Model.Category != null)
+        @if (place.Category != null)
         {
-            <span class="editorial-badge">@Model.Category.CategoryName</span>
+            <span class="editorial-badge">@place.Category.CategoryName</span>
         }
-        <h1>@Model.PlaceName</h1>
-        <p>@Model.Address</p>
+        <h1>@place.PlaceName</h1>
+        <p>@place.Address</p>
     </div>
 </section>
 
 <section class="section container">
-    <div class="detail-layout">
+    <div class="quick-facts" aria-label="Thông tin nhanh">
+        <div class="quick-fact">
+            <span class="quick-fact__label">Giờ tham quan</span>
+            <strong class="quick-fact__value">@Model.OpeningHours</strong>
+        </div>
+        <div class="quick-fact">
+            <span class="quick-fact__label">Thời điểm lý tưởng</span>
+            <strong class="quick-fact__value">@Model.BestTimeToVisit</strong>
+        </div>
+        <div class="quick-fact">
+            <span class="quick-fact__label">Chi phí tham khảo</span>
+            <strong class="quick-fact__value">@Model.TicketInfo</strong>
+        </div>
+        <div class="quick-fact">
+            <span class="quick-fact__label">Cập nhật dữ liệu</span>
+            <strong class="quick-fact__value">#@place.PlaceId &bull; @place.CreatedAt.ToString("dd/MM/yyyy")</strong>
+        </div>
+    </div>
+
+    <div class="detail-layout detail-article">
         <div class="detail-media">
-            <img src="@heroImg" alt="@Model.PlaceName" />
+            <button type="button"
+                    class="gallery-trigger gallery-trigger--main"
+                    data-lightbox-src="@heroImg"
+                    data-lightbox-caption="@place.PlaceName — @place.Address"
+                    aria-label="Phóng to ảnh @place.PlaceName">
+                <img src="@heroImg" alt="@place.PlaceName" />
+                <span class="gallery-zoom-hint">Phóng to ảnh</span>
+            </button>
         </div>
 
         <div class="detail-info">
-            @if (Model.Category != null)
+            @if (place.Category != null)
             {
-                <a class="detail-category" href="@Url.Action("Index", "Places", new { categoryId = Model.CategoryId })">
-                    @Model.Category.CategoryName
+                <a class="detail-category" href="@Url.Action("Index", "Places", new { categoryId = place.CategoryId })">
+                    @place.Category.CategoryName
                 </a>
             }
 
-            <h2>Thông tin địa điểm</h2>
-            <dl class="detail-meta">
-                <div>
-                    <dt>Địa chỉ</dt>
-                    <dd>@Model.Address</dd>
-                </div>
-                <div>
-                    <dt>Mã địa điểm</dt>
-                    <dd>#@Model.PlaceId</dd>
-                </div>
-                <div>
-                    <dt>Ngày cập nhật</dt>
-                    <dd>@Model.CreatedAt.ToString("dd/MM/yyyy")</dd>
-                </div>
-            </dl>
+            <h2>Giới thiệu chi tiết</h2>
+            <p class="detail-article__address"><strong>Địa chỉ:</strong> @place.Address</p>
 
-            <div class="detail-description">
-                <h3>Giới thiệu chi tiết</h3>
-                <p>@Model.Description</p>
+            <div class="detail-article__body">
+                @if (Model.DescriptionParagraphs != null && Model.DescriptionParagraphs.Any())
+                {
+                    foreach (var paragraph in Model.DescriptionParagraphs)
+                    {
+                        <p>@paragraph</p>
+                    }
+                }
+                else
+                {
+                    <p>@place.Description</p>
+                }
             </div>
 
             <div class="detail-actions">
                 <a href="@Url.Action("Index", "Places")" class="btn btn-primary">&larr; Quay lại danh sách</a>
-                @if (Model.Category != null)
+                @if (place.Category != null)
                 {
-                    <a href="@Url.Action("Index", "Places", new { categoryId = Model.CategoryId })" class="btn btn-secondary">
-                        Xem thêm mục @Model.Category.CategoryName
+                    <a href="@Url.Action("Index", "Places", new { categoryId = place.CategoryId })" class="btn btn-secondary">
+                        Xem thêm mục @place.Category.CategoryName
                     </a>
                 }
             </div>
@@ -73,18 +98,96 @@
     </div>
 </section>
 
-@if (relatedPlaces != null && relatedPlaces.Any())
+@if (gallery.Count > 1)
 {
-    <section class="section-editorial section-editorial--sand">
+    <section id="thu-vien-anh" class="section-editorial section-editorial--sand">
+        <div class="container">
+            <div class="editorial-heading editorial-heading--row">
+                <div>
+                    <span class="section-kicker">THƯ VIỆN ẢNH TƯ LIỆU THỰC TẾ</span>
+                    <h2>Hình ảnh góc nhìn tại @place.PlaceName</h2>
+                    <p>Bộ ảnh chụp thực địa nhiều góc độ — nhấp vào từng ảnh để xem kích thước lớn.</p>
+                </div>
+                <span class="gallery-count-pill">@gallery.Count ảnh tư liệu</span>
+            </div>
+
+            <div class="doc-gallery-grid">
+                @for (int i = 0; i < gallery.Count; i++)
+                {
+                    string imgUrl = gallery[i];
+                    string caption = place.PlaceName + " — Ảnh tư liệu #" + (i + 1);
+                    <figure class="doc-gallery-item">
+                        <button type="button"
+                                class="gallery-trigger"
+                                data-lightbox-src="@imgUrl"
+                                data-lightbox-caption="@caption"
+                                aria-label="Xem ảnh @caption">
+                            <img src="@imgUrl" alt="@caption" loading="lazy" />
+                            <span class="gallery-zoom-hint">Xem ảnh lớn</span>
+                        </button>
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Events != null && Model.Events.Any())
+{
+    <section id="su-kien" class="section-editorial">
+        <div class="container">
+            <div class="editorial-heading">
+                <span class="section-kicker">SỰ KIỆN &amp; HOẠT ĐỘNG NỔI BẬT</span>
+                <h2>Có gì đáng trải nghiệm tại @place.PlaceName?</h2>
+                <p>Tổng hợp lễ hội truyền thống, khung giờ hoạt động và các trải nghiệm tiêu biểu dành cho du khách.</p>
+            </div>
+
+            <div class="events-grid">
+                @foreach (var ev in Model.Events)
+                {
+                    <article class="event-card">
+                        <span class="event-card__schedule">@ev.Schedule</span>
+                        <h3>@ev.Title</h3>
+                        <p>@ev.Summary</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.VisitorTips != null && Model.VisitorTips.Any())
+{
+    <section id="kinh-nghiem" class="section-editorial section-editorial--sand">
+        <div class="container">
+            <div class="tips-box">
+                <div class="editorial-heading">
+                    <span class="section-kicker">KINH NGHIỆM THAM QUAN</span>
+                    <h2>Lưu ý hữu ích trước khi ghé thăm</h2>
+                </div>
+                <ul class="tips-list">
+                    @foreach (var tip in Model.VisitorTips)
+                    {
+                        <li>@tip</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.RelatedPlaces != null && Model.RelatedPlaces.Any())
+{
+    <section class="section-editorial">
         <div class="container">
             <div class="editorial-heading">
                 <span class="section-kicker">GỢI Ý CÙNG CHỦ ĐỀ</span>
                 <h2>Địa điểm cùng danh mục</h2>
-                <p>Khám phá thêm các điểm đến nổi bật khác thuộc nhóm @(Model.Category != null ? Model.Category.CategoryName : "này").</p>
+                <p>Khám phá thêm các điểm đến nổi bật khác thuộc nhóm @(place.Category != null ? place.Category.CategoryName : "này").</p>
             </div>
 
             <div class="place-grid">
-                @foreach (var item in relatedPlaces)
+                @foreach (var item in Model.RelatedPlaces)
                 {
                     string relImg = string.IsNullOrWhiteSpace(item.ImageUrl) ? fallbackImage : item.ImageUrl;
                     <article class="place-card">
@@ -112,3 +215,12 @@
         </div>
     </section>
 }
+
+<div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox__backdrop" data-lightbox-close="true"></div>
+    <div class="lightbox__dialog">
+        <button type="button" class="lightbox__close" data-lightbox-close="true" aria-label="Đóng ảnh">&times;</button>
+        <img id="lightboxImage" src="" alt="" />
+        <p id="lightboxCaption" class="lightbox__caption"></p>
+    </div>
+</div>

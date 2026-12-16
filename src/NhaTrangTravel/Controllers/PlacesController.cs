@@ -113,8 +113,9 @@ namespace NhaTrangTravel.Controllers
                 .Take(3)
                 .ToList();
 
-            ViewBag.RelatedPlaces = relatedPlaces;
-            return View(place);
+            string appRootPath = Server != null ? Server.MapPath("~") : AppDomain.CurrentDomain.BaseDirectory;
+            PlaceDetailViewModel viewModel = PlaceDetailViewModel.Build(place, relatedPlaces, appRootPath);
+            return View(viewModel);
         }
 
         protected override void Dispose(bool disposing)

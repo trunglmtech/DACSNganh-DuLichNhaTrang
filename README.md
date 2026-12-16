@@ -8,7 +8,7 @@
 
 - **Backend:** C# (.NET Framework 4.8) — **ASP.NET MVC 5** + **Entity Framework 6**
 - **Cơ sở dữ liệu:** **Microsoft SQL Server** chuẩn hóa 3NF gồm 3 bảng cốt lõi (`Users`, `Categories`, `Places`), đầy đủ khóa chính, khóa ngoại (`FK_Places_Categories`), ràng buộc duy nhất (`UQ_Categories_Name`, `UQ_Users_Username`) và Non-Clustered Index (`IX_Places_CategoryId`)
-- **Frontend:** HTML5, CSS3 Responsive (`Playfair Display` + `Be Vietnam Pro`), JavaScript — thiết kế editorial trực quan với **11 địa điểm du lịch Nha Trang** sử dụng **100% ảnh thật lưu cục bộ** tại `src/NhaTrangTravel/Content/images/`
+- **Frontend:** HTML5, CSS3 Responsive (`Playfair Display` + `Be Vietnam Pro`), JavaScript — thiết kế editorial trực quan với **11 địa điểm du lịch Nha Trang** sử dụng **45 ảnh chụp thực tế từ Wikimedia Commons** lưu cục bộ tại `src/NhaTrangTravel/Content/images/` (1 ảnh Hero, 11 ảnh thumbnail, 33 ảnh tư liệu đa góc nhìn + Lightbox, thông tin nhanh, sự kiện & kinh nghiệm tham quan)
 - **Thuật toán cốt lõi tự cài đặt (`PlaceAlgorithms.cs`):**
   - `LinearSearchByKeyword`: tìm kiếm địa điểm theo từ khóa trên tên và địa chỉ
   - `BinarySearchById`: tìm kiếm nhị phân theo `PlaceId` trên danh sách đã sắp xếp ($O(\log n)$)
@@ -30,8 +30,10 @@
 **Trang Danh sách, Lọc nhanh theo danh mục, Tìm kiếm & Phân trang (11 địa điểm / 2 trang):**
 ![Trang Danh sách và Tìm kiếm Địa điểm](docs/screenshots/02_DanhSach_TimKiem_NhaTrangTravel.png)
 
-**Trang Chi tiết Địa điểm & Gợi ý địa điểm cùng danh mục:**
+**Trang Chi tiết Bài viết (Thông tin nhanh, Bài giới thiệu nhiều đoạn) & Thư viện ảnh tư liệu + Sự kiện nổi bật:**
 ![Trang Chi tiết Địa điểm Du lịch](docs/screenshots/03_ChiTiet_DiaDiem_NhaTrangTravel.png)
+
+![Thư viện ảnh tư liệu thực tế và Sự kiện nổi bật](docs/screenshots/03b_ChiTiet_ThuVienAnh_SuKien.png)
 
 ### 2.2. Giao diện Responsive trên Điện thoại (`390×844`)
 
@@ -80,10 +82,10 @@ DACSNganh/
 │   ├── NhaTrangTravel/               # Ứng dụng Web ASP.NET MVC 5
 │   │   ├── Algorithms/               # PlaceAlgorithms.cs (LinearSearch, BinarySearch, MergeSort)
 │   │   ├── App_Start/                # Cấu hình Route và Filter
-│   │   ├── Content/                  # site.css & bộ ảnh cục bộ (Content/images/places/*.png)
+│   │   ├── Content/                  # site.css & 45 ảnh thực tế (hero, places/*.jpg, gallery/*/*.jpg)
 │   │   ├── Controllers/              # Home, Places, Account, AdminPlaces, AdminCategories
 │   │   ├── Data/                     # NhaTrangTravelDbContext (Entity Framework 6)
-│   │   ├── Models/                   # User, Category, Place, LoginViewModel, PlaceListViewModel
+│   │   ├── Models/                   # User, Category, Place, LoginViewModel, PlaceListViewModel, PlaceDetailViewModel
 │   │   ├── Scripts/                  # site.js (menu mobile & header scroll)
 │   │   ├── Security/                 # PasswordHasher (PBKDF2) & AdminAuthorizeAttribute
 │   │   └── Views/                    # Razor Views (.cshtml)

@@ -7,10 +7,10 @@
     var allPlaces = Model != null ? Model.ToList() : new List<NhaTrangTravel.Models.Place>();
     var featuredPlaces = allPlaces.Take(5).ToList();
     var galleryPlaces = allPlaces.Skip(5).Take(6).ToList();
-    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.png");
+    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.jpg");
 }
 
-<section class="editorial-hero" style="background-image: url('@Url.Content("~/Content/images/hero-nhatrang.png")');">
+<section class="editorial-hero" style="background-image: url('@Url.Content("~/Content/images/hero-nhatrang.jpg")');">
     <div class="editorial-hero__overlay"></div>
     <div class="container editorial-hero__content">
         <span class="editorial-eyebrow">LIVE FULLY IN NHA TRANG &bull; VIỆT NAM</span>
