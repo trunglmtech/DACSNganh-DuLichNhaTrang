@@ -657,6 +657,10 @@ body {
     font-weight: 500;
 }
 
+.validation-summary-valid {
+    display: none;
+}
+
 .alert {
     padding: 12px 16px;
     border-radius: 8px;

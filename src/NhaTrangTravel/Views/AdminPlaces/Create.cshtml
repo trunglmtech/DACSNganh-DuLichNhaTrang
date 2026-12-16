@@ -19,7 +19,10 @@
         @using (Html.BeginForm("Create", "AdminPlaces", FormMethod.Post, new { @class = "admin-form" }))
         {
             @Html.AntiForgeryToken()
-            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+            if (ViewData.ModelState.ContainsKey(string.Empty) && ViewData.ModelState[string.Empty].Errors.Count > 0)
+            {
+                <text>@Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })</text>
+            }
 
             <div class="form-group">
                 @Html.LabelFor(m => m.CategoryId, "Danh mục")
