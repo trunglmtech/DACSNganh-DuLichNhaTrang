@@ -1,96 +1,193 @@
 @model IEnumerable<NhaTrangTravel.Models.Place>
 @{
     ViewBag.Title = "Khám phá Nha Trang";
+    ViewBag.IsHome = true;
+
     var categories = ViewBag.Categories as IEnumerable<NhaTrangTravel.Models.Category>;
+    var allPlaces = Model != null ? Model.ToList() : new List<NhaTrangTravel.Models.Place>();
+    var featuredPlaces = allPlaces.Take(5).ToList();
+    var galleryPlaces = allPlaces.Skip(5).Take(6).ToList();
+    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.png");
 }
 
-<section class="hero">
-    <div class="container">
-        <span class="hero-tag">Hòn ngọc Biển Đông</span>
-        <h1>Khám phá vẻ đẹp thành phố biển Nha Trang</h1>
-        <p class="hero-subtitle">
-            Cổng thông tin giới thiệu danh lam thắng cảnh, bãi biển, di tích văn hóa và ẩm thực đặc sắc tại Nha Trang.
+<section class="editorial-hero" style="background-image: url('@Url.Content("~/Content/images/hero-nhatrang.png")');">
+    <div class="editorial-hero__overlay"></div>
+    <div class="container editorial-hero__content">
+        <span class="editorial-eyebrow">LIVE FULLY IN NHA TRANG &bull; VIỆT NAM</span>
+        <h1>Sống trọn vẹn giữa vịnh biển Nha Trang</h1>
+        <p class="editorial-hero__subtitle">
+            Hành trình khám phá những bãi biển ngọc bích, tháp Chăm ngàn năm, đảo san hô rực rỡ và hương vị ẩm thực phố biển đặc sắc.
         </p>
 
-        @using (Html.BeginForm("Index", "Places", FormMethod.Get, new { @class = "hero-search" }))
+        @using (Html.BeginForm("Index", "Places", FormMethod.Get, new { @class = "editorial-search" }))
         {
             <input type="text"
                    name="keyword"
-                   placeholder="Tìm kiếm địa điểm du lịch Nha Trang..."
+                   placeholder="Bạn muốn đi đâu ở Nha Trang? (vd: Ponagar, Hòn Mun, Chợ Đầm...)"
                    aria-label="Tìm kiếm địa điểm" />
-            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            <button type="submit" class="btn btn-crimson">Khám phá ngay</button>
+        }
+
+        <div class="hero-quick-chips" aria-label="Gợi ý tìm kiếm nhanh">
+            <span class="hero-chips-label">Gợi ý:</span>
+            <a class="hero-chip" href="@Url.Action("Index", "Places", new { keyword = "Ponagar" })">Tháp Bà Ponagar</a>
+            <a class="hero-chip" href="@Url.Action("Index", "Places", new { keyword = "Hòn Mun" })">Đảo Hòn Mun</a>
+            <a class="hero-chip" href="@Url.Action("Index", "Places", new { keyword = "VinWonders" })">VinWonders</a>
+            <a class="hero-chip" href="@Url.Action("Index", "Places", new { keyword = "Chợ Đầm" })">Chợ Đầm</a>
+        </div>
+    </div>
+</section>
+
+<section id="diem-den-bieu-tuong" class="section-editorial">
+    <div class="container">
+        <div class="editorial-heading editorial-heading--row">
+            <div>
+                <span class="section-kicker">NHỮNG ĐIỂM ĐẾN KHÔNG THỂ BỎ LỠ</span>
+                <h2>Điểm đến biểu tượng tại Nha Trang</h2>
+                <p>Tuyển chọn những địa danh tiêu biểu nhất được sắp xếp mới nhất từ cơ sở dữ liệu.</p>
+            </div>
+            <a href="@Url.Action("Index", "Places")" class="btn btn-outline-crimson">Xem tất cả điểm đến &rarr;</a>
+        </div>
+
+        @if (featuredPlaces.Any())
+        {
+            <div class="bento-grid">
+                @for (int i = 0; i < featuredPlaces.Count; i++)
+                {
+                    var place = featuredPlaces[i];
+                    string imgSrc = string.IsNullOrWhiteSpace(place.ImageUrl) ? fallbackImage : place.ImageUrl;
+                    string cardClass = i == 0 ? "bento-card bento-card--lead" : "bento-card";
+
+                    <article class="@cardClass">
+                        <a class="bento-card__link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
+                            <img src="@imgSrc" alt="@place.PlaceName" loading="@(i == 0 ? "eager" : "lazy")" />
+                            <div class="bento-card__scrim"></div>
+                            <div class="bento-card__content">
+                                @if (place.Category != null)
+                                {
+                                    <span class="editorial-badge">@place.Category.CategoryName</span>
+                                }
+                                <h3>@place.PlaceName</h3>
+                                <p class="bento-card__address">@place.Address</p>
+                            </div>
+                        </a>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="empty-state">Chưa có địa điểm nào trong cơ sở dữ liệu.</p>
         }
     </div>
 </section>
 
-<section id="danh-muc" class="section container">
-    <div class="section-header">
-        <h2>Danh mục nổi bật</h2>
-        <p>Chọn nhanh danh mục để xem các điểm đến phù hợp</p>
-    </div>
-
-    @if (categories != null && categories.Any())
-    {
-        <div class="category-grid">
-            @foreach (var category in categories)
-            {
-                <a class="category-card category-link" href="@Url.Action("Index", "Places", new { categoryId = category.CategoryId })">
-                    <h3>@category.CategoryName</h3>
-                    <p>@category.Description</p>
-                </a>
-            }
+<section id="trai-nghiem" class="section-editorial section-editorial--sand">
+    <div class="container">
+        <div class="editorial-heading editorial-heading--center">
+            <span class="section-kicker">THINGS TO DO IN NHA TRANG</span>
+            <h2>Trải nghiệm theo sở thích của bạn</h2>
+            <p>Chọn phong cách khám phá phù hợp — từ biển đảo hoang sơ, di sản văn hóa đến thiên đường ẩm thực địa phương.</p>
         </div>
-    }
-    else
-    {
-        <p class="empty-state">Chưa có danh mục nào trong cơ sở dữ liệu.</p>
-    }
+
+        @if (categories != null && categories.Any())
+        {
+            int index = 1;
+            <div class="experience-grid">
+                @foreach (var category in categories)
+                {
+                    <a class="experience-card" href="@Url.Action("Index", "Places", new { categoryId = category.CategoryId })">
+                        <div class="experience-card__top">
+                            <span class="experience-num">@index.ToString("D2")</span>
+                            <span class="experience-arrow" aria-hidden="true">&rarr;</span>
+                        </div>
+                        <h3>@category.CategoryName</h3>
+                        <p>@category.Description</p>
+                        <span class="experience-cta">Khám phá nhóm này</span>
+                    </a>
+                    index++;
+                }
+            </div>
+        }
+        else
+        {
+            <p class="empty-state">Chưa có danh mục nào trong cơ sở dữ liệu.</p>
+        }
+    </div>
 </section>
 
-<section id="dia-diem" class="section container">
-    <div class="section-header section-header-row">
-        <div>
-            <h2>Địa điểm du lịch tiêu biểu</h2>
-            <p>Hiển thị từ SQL Server và sắp xếp theo thời gian mới nhất bằng thuật toán MergeSort</p>
+<section id="dia-diem" class="section-editorial">
+    <div class="container">
+        <div class="editorial-heading editorial-heading--row">
+            <div>
+                <span class="section-kicker">HÀNH TRÌNH KHÁM PHÁ</span>
+                <h2>Thêm nhiều điểm dừng chân ấn tượng</h2>
+                <p>Mỗi địa điểm đều có thông tin địa chỉ chi tiết và gợi ý điểm đến cùng danh mục.</p>
+            </div>
+            <a href="@Url.Action("Index", "Places")" class="btn btn-secondary">Mở danh bạ (@allPlaces.Count địa điểm)</a>
         </div>
-        <a href="@Url.Action("Index", "Places")" class="btn btn-secondary">Xem tất cả địa điểm</a>
-    </div>
 
-    @if (Model != null && Model.Any())
-    {
-        <div class="place-grid">
-            @foreach (var place in Model)
-            {
-                <article class="place-card">
-                    <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
-                        <img src="@(string.IsNullOrWhiteSpace(place.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : place.ImageUrl)"
-                             alt="@place.PlaceName"
-                             loading="lazy" />
-                        @if (place.Category != null)
-                        {
-                            <span class="place-badge">@place.Category.CategoryName</span>
-                        }
-                    </a>
-                    <div class="place-body">
-                        <h3>
-                            <a class="place-title-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
-                                @place.PlaceName
-                            </a>
-                        </h3>
-                        <p class="place-address">@place.Address</p>
-                        <p class="place-desc">@place.Description</p>
-                        <div class="place-footer">
-                            <a class="btn-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
-                                Xem chi tiết &rarr;
-                            </a>
+        @if (galleryPlaces.Any())
+        {
+            <div class="place-grid">
+                @foreach (var place in galleryPlaces)
+                {
+                    string imgSrc = string.IsNullOrWhiteSpace(place.ImageUrl) ? fallbackImage : place.ImageUrl;
+                    <article class="place-card">
+                        <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
+                            <img src="@imgSrc" alt="@place.PlaceName" loading="lazy" />
+                            @if (place.Category != null)
+                            {
+                                <span class="place-badge">@place.Category.CategoryName</span>
+                            }
+                        </a>
+                        <div class="place-body">
+                            <h3>
+                                <a class="place-title-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
+                                    @place.PlaceName
+                                </a>
+                            </h3>
+                            <p class="place-address">@place.Address</p>
+                            <p class="place-desc">@place.Description</p>
+                            <div class="place-footer">
+                                <a class="btn-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
+                                    Khám phá chi tiết &rarr;
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                </article>
-            }
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<section id="cam-nang" class="section-editorial section-editorial--deep">
+    <div class="container">
+        <div class="editorial-heading editorial-heading--light">
+            <span class="section-kicker section-kicker--light">PLAN YOUR TRIP</span>
+            <h2>Cẩm nang bỏ túi cho chuyến đi Nha Trang</h2>
+            <p>Những thông tin thiết thực giúp bạn sắp xếp lịch trình thuận tiện và trọn vẹn hơn.</p>
         </div>
-    }
-    else
-    {
-        <p class="empty-state">Chưa có địa điểm nào trong cơ sở dữ liệu.</p>
-    }
+
+        <div class="planning-grid">
+            <article class="planning-card">
+                <span class="planning-label">01 &bull; Thời điểm lý tưởng</span>
+                <h3>Tháng 1 – Tháng 8 nắng đẹp</h3>
+                <p>Biển Nha Trang êm sóng, trời trong xanh lý tưởng cho các tour đảo Hòn Mun, Hòn Tằm, Vịnh Ninh Vân và lặn ngắm san hô.</p>
+            </article>
+
+            <article class="planning-card">
+                <span class="planning-label">02 &bull; Di chuyển &amp; Dạo biển</span>
+                <h3>Trục đường biển Trần Phú</h3>
+                <p>Từ trung tâm đường Trần Phú dễ dàng kết nối đến Tháp Bà Ponagar, Hòn Chồng, Nhà thờ Đá và bến cáp treo VinWonders.</p>
+            </article>
+
+            <article class="planning-card">
+                <span class="planning-label">03 &bull; Hương vị phố biển</span>
+                <h3>Đặc sản không thể bỏ qua</h3>
+                <p>Đừng quên ghé Chợ Đầm và các quán địa phương thưởng thức bún chả cá, nem nướng Ninh Hòa, bánh căn mực và hải sản tươi sống.</p>
+            </article>
+        </div>
+    </div>
 </section>

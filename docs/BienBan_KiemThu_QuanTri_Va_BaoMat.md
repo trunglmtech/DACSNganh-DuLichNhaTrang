@@ -60,7 +60,18 @@ Chạy sau lần chỉnh sửa cuối cùng bằng `MSBuild.exe` và `vstest.con
 
 ---
 
-## 4. Kết luận & Bước tiếp theo
+## 4. Kiểm thử Bước 2: UI/UX Editorial (`vietnam.travel`), Ảnh thật cục bộ & Mobile Responsive (16/12/2026)
 
-- **Kết luận Bước 1:** Toàn bộ luồng Quản trị, phân quyền `[AdminAuthorize]`, mã hóa `PBKDF2-SHA256`, validation đầu vào, ràng buộc khóa ngoại/duy nhất trong SQL Server và chống CSRF đã hoạt động ổn định, đạt `10/10` Unit Test và `10/10` Test Case (`TC01`–`TC10`).
-- **Bước tiếp theo (21/12 – 24/12):** Thay thế ảnh placeholder (`placehold.co`) bằng ảnh thật lưu tại `Content/images/places/`, bổ sung thêm địa điểm & mô tả chi tiết, và kiểm tra kỹ giao diện Responsive trên kích thước màn hình điện thoại.
+| Mã TC | Nhóm kiểm thử | Trường hợp kiểm thử | Đầu vào / Thiết bị | Kết quả kỳ vọng | Kết quả thực tế | Trạng thái | Minh chứng |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| TC11 | Dữ liệu & Ảnh thật | Thay thế `placehold.co` bằng ảnh cục bộ & mở rộng dữ liệu | Chạy `database/02_SeedData.sql` | 11 địa điểm thật, 0 ảnh `placehold.co`, toàn bộ ảnh cục bộ tải HTTP 200 | `TotalPlaces = 11`, `PlaceholderCount = 0`; 100% ảnh `.png` trong `/Content/images/` tải HTTP 200 trên Trang chủ, `/Places` và `/Places/Details/1` | Pass | [01_TrangChu_NhaTrangTravel.png](screenshots/01_TrangChu_NhaTrangTravel.png) |
+| TC12 | UI/UX Editorial | Giao diện Trang chủ phong cách `vietnam.travel` | Desktop `1280×800` tại `GET /` | Hero full-bleed, Bento Grid 5 điểm đến, 5 thẻ Trải nghiệm, 6 thẻ lưới 3 cột, Cẩm nang, Header trong suốt → trắng khi cuộn, không tràn ngang | Hiển thị đúng bố cục editorial, `scrollWidth = 1265px <= 1280px`; đã bổ sung `?v=20261216` cho `site.css`/`site.js` chống cache cũ | Pass | [01_TrangChu_NhaTrangTravel.png](screenshots/01_TrangChu_NhaTrangTravel.png) |
+| TC13 | Danh sách & Chi tiết | Trang `/Places` (2 trang) & `/Places/Details/1` với giao diện mới | Desktop `1280×800` | Phân trang 11 địa điểm (6 + 5), chip lọc danh mục, tìm kiếm `Ponagar`, chi tiết + gợi ý cùng danh mục tải đầy đủ | Trang 1 (6 thẻ) & Trang 2 (5 thẻ) hoạt động đúng; lọc `Biển & Đảo` (4 kết quả) & tìm `Ponagar` (1 kết quả); chi tiết hiển thị 2 gợi ý cùng danh mục | Pass | [02_DanhSach_TimKiem_NhaTrangTravel.png](screenshots/02_DanhSach_TimKiem_NhaTrangTravel.png), [03_ChiTiet_DiaDiem_NhaTrangTravel.png](screenshots/03_ChiTiet_DiaDiem_NhaTrangTravel.png) |
+| TC14 | Responsive Mobile | Kiểm tra thao tác & bố cục trên điện thoại | Mobile `390×844` trên `/`, `/Places`, `/Places/Details/1` | Không tràn ngang (`scrollWidth <= 390px`), menu `#navToggle` mở rõ nét, các thẻ & bộ lọc xếp 1 cột gọn gàng | Cả 3 trang đều `375px <= 390px` (không tràn ngang), bấm `#navToggle` mở `.main-nav.is-open` trên nền trắng rõ chữ, chip & nút phân trang cân đối | Pass | [09_Mobile_Responsive_TrangChu.png](screenshots/09_Mobile_Responsive_TrangChu.png), [10_Mobile_Responsive_DanhSach.png](screenshots/10_Mobile_Responsive_DanhSach.png) |
+
+---
+
+## 5. Kết luận & Bước tiếp theo
+
+- **Kết luận Bước 1 & Bước 2:** Toàn bộ luồng Du khách và Quản trị, phân quyền `[AdminAuthorize]`, mã hóa `PBKDF2-SHA256`, validation đầu vào, ràng buộc khóa ngoại/duy nhất, chống CSRF, bộ 11 địa điểm với ảnh thật cục bộ, giao diện editorial `vietnam.travel` và Responsive Mobile (`390×844`) đã hoàn thiện và kiểm thử đạt **`10/10` Unit Test** và **`14/14` Test Case (`TC01`–`TC14`)**.
+- **Bước tiếp theo (25/12 – 27/12 — Bước 3):** Cập nhật Báo cáo đồ án cuối kỳ với bộ ảnh giao diện mới & bảng Test Case `TC01`–`TC14`, chuẩn bị Slide thuyết trình bảo vệ và chạy thử kịch bản demo 5–7 phút.

@@ -98,6 +98,18 @@
     <Compile Include="Security\PasswordHasher.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\images\hero-nhatrang.png" />
+    <Content Include="Content\images\places\bai-bien-tran-phu.png" />
+    <Content Include="Content\images\places\cho-dam.png" />
+    <Content Include="Content\images\places\chua-long-son.png" />
+    <Content Include="Content\images\places\dao-hon-mun.png" />
+    <Content Include="Content\images\places\dao-hon-tam.png" />
+    <Content Include="Content\images\places\hon-chong.png" />
+    <Content Include="Content\images\places\nha-tho-da.png" />
+    <Content Include="Content\images\places\thap-ba-ponagar.png" />
+    <Content Include="Content\images\places\vien-hai-duong-hoc.png" />
+    <Content Include="Content\images\places\vinh-ninh-van.png" />
+    <Content Include="Content\images\places\vinwonders-nha-trang.png" />
     <Content Include="Content\site.css" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\site.js" />

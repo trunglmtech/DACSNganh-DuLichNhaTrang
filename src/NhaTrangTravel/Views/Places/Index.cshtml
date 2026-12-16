@@ -1,17 +1,20 @@
 @model NhaTrangTravel.Models.PlaceListViewModel
 @{
     ViewBag.Title = "Danh sách địa điểm du lịch";
+    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.png");
 }
 
-<section class="page-banner">
-    <div class="container">
+<section class="page-banner page-banner--editorial" style="background-image: url('@fallbackImage');">
+    <div class="page-banner__overlay"></div>
+    <div class="container page-banner__inner">
         <nav class="breadcrumb" aria-label="Đường dẫn">
             <a href="@Url.Action("Index", "Home")">Trang chủ</a>
             <span aria-hidden="true">/</span>
-            <span>Địa điểm du lịch</span>
+            <span>Điểm đến Nha Trang</span>
         </nav>
-        <h1>Khám phá địa điểm Nha Trang</h1>
-        <p>Tìm kiếm theo từ khóa, lọc theo danh mục và sắp xếp danh sách địa điểm.</p>
+        <span class="section-kicker section-kicker--light">EXPLORE NHA TRANG</span>
+        <h1>Khám phá điểm đến tại Nha Trang</h1>
+        <p>Tìm kiếm theo từ khóa, lọc nhanh theo danh mục và sắp xếp hành trình theo nhu cầu của bạn.</p>
     </div>
 </section>
 
@@ -55,6 +58,23 @@
         </div>
     }
 
+    @if (Model.Categories != null && Model.Categories.Any())
+    {
+        <div class="category-chips" aria-label="Lọc nhanh theo danh mục">
+            <a class="category-chip @(!Model.SelectedCategoryId.HasValue ? "is-active" : null)"
+               href="@Url.Action("Index", "Places", new { keyword = Model.Keyword, sortBy = Model.SortBy })">
+                Tất cả
+            </a>
+            @foreach (var cat in Model.Categories)
+            {
+                <a class="category-chip @(Model.SelectedCategoryId == cat.CategoryId ? "is-active" : null)"
+                   href="@Url.Action("Index", "Places", new { keyword = Model.Keyword, categoryId = cat.CategoryId, sortBy = Model.SortBy })">
+                    @cat.CategoryName
+                </a>
+            }
+        </div>
+    }
+
     <div class="results-summary">
         <span>Tìm thấy <strong>@Model.TotalCount</strong> địa điểm phù hợp</span>
         @if (Model.TotalPages > 1)
@@ -68,9 +88,10 @@
         <div class="place-grid">
             @foreach (var place in Model.Places)
             {
+                string imgSrc = string.IsNullOrWhiteSpace(place.ImageUrl) ? fallbackImage : place.ImageUrl;
                 <article class="place-card">
                     <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
-                        <img src="@(string.IsNullOrWhiteSpace(place.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : place.ImageUrl)"
+                        <img src="@imgSrc"
                              alt="@place.PlaceName"
                              loading="lazy" />
                         @if (place.Category != null)
@@ -88,7 +109,7 @@
                         <p class="place-desc">@place.Description</p>
                         <div class="place-footer">
                             <a class="btn-link" href="@Url.Action("Details", "Places", new { id = place.PlaceId })">
-                                Xem chi tiết &rarr;
+                                Khám phá chi tiết &rarr;
                             </a>
                         </div>
                     </div>

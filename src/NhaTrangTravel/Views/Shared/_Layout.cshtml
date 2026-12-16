@@ -4,15 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewBag.Title - Du lịch Nha Trang</title>
-    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=20261216")" />
 </head>
-<body>
-    <header class="site-header">
+@{
+    bool isHome = ViewBag.IsHome is bool && (bool)ViewBag.IsHome;
+}
+<body class="@(isHome ? "is-home-page" : "is-inner-page")">
+    <header id="siteHeader" class="site-header @(isHome ? "site-header--transparent" : "site-header--solid")">
         <div class="container header-inner">
             <a class="brand" href="@Url.Action("Index", "Home")">
-                <span class="brand-badge">NT</span>
-                <span>Du lịch Nha Trang</span>
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-text">
+                    <span class="brand-title">NHA TRANG</span>
+                    <span class="brand-sub">VIETNAM TRAVEL</span>
+                </span>
             </a>
+
             <button type="button"
                     id="navToggle"
                     class="nav-toggle"
@@ -21,13 +31,15 @@
                     aria-controls="mainNav">
                 &#9776;
             </button>
+
             <nav id="mainNav" class="main-nav" aria-label="Điều hướng chính">
                 <a href="@Url.Action("Index", "Home")">Trang chủ</a>
-                <a href="@Url.Action("Index", "Places")">Địa điểm</a>
-                <a href="@Url.Action("Index", "Home")#danh-muc">Danh mục</a>
+                <a href="@Url.Action("Index", "Places")">Điểm đến</a>
+                <a href="@Url.Action("Index", "Home")#trai-nghiem">Trải nghiệm</a>
+                <a href="@Url.Action("Index", "Home")#cam-nang">Cẩm nang</a>
                 @if (User.Identity.IsAuthenticated)
                 {
-                    <a href="@Url.Action("Index", "AdminPlaces")">Quản trị</a>
+                    <a href="@Url.Action("Index", "AdminPlaces")" class="nav-admin-link">Quản trị</a>
                     using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "nav-logout-form" }))
                     {
                         @Html.AntiForgeryToken()
@@ -36,7 +48,7 @@
                 }
                 else
                 {
-                    <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                    <a href="@Url.Action("Login", "Account")" class="nav-login-link">Đăng nhập</a>
                 }
             </nav>
         </div>
@@ -47,12 +59,42 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <p><strong>Website Quảng bá Du lịch Nha Trang</strong> — Đồ án Cơ sở Ngành CNTT</p>
-            <p class="footer-note">ASP.NET MVC 5 &bull; Entity Framework 6 &bull; SQL Server</p>
+        <div class="container footer-grid">
+            <div class="footer-brand-col">
+                <div class="footer-wordmark">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>NHA TRANG &bull; VIETNAM TRAVEL</span>
+                </div>
+                <p class="footer-tagline">
+                    Sống trọn vẹn giữa vịnh biển Nha Trang — Cổng thông tin giới thiệu danh lam thắng cảnh, di tích văn hóa và ẩm thực đặc sắc xứ Trầm Hương.
+                </p>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Khám phá nhanh</h4>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                    <li><a href="@Url.Action("Index", "Places")">Tất cả điểm đến</a></li>
+                    <li><a href="@Url.Action("Index", "Home")#trai-nghiem">Trải nghiệm theo danh mục</a></li>
+                    <li><a href="@Url.Action("Index", "Home")#cam-nang">Cẩm nang lên kế hoạch</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-meta-col">
+                <h4>Thông tin đồ án</h4>
+                <p><strong>Website Quảng bá Du lịch Nha Trang</strong></p>
+                <p>Đồ án Cơ sở Ngành Công nghệ Thông tin</p>
+                <p class="footer-tech">ASP.NET MVC 5 &bull; Entity Framework 6 &bull; SQL Server</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <span>&copy; 2026 Cổng thông tin Du lịch Nha Trang</span>
+                <span>Live Fully in Nha Trang</span>
+            </div>
         </div>
     </footer>
 
-    <script src="@Url.Content("~/Scripts/site.js")"></script>
+    <script src="@Url.Content("~/Scripts/site.js?v=20261216")"></script>
 </body>
 </html>

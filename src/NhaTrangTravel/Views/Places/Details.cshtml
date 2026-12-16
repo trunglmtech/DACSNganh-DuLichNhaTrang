@@ -2,26 +2,33 @@
 @{
     ViewBag.Title = Model.PlaceName;
     var relatedPlaces = ViewBag.RelatedPlaces as IEnumerable<NhaTrangTravel.Models.Place>;
+    string fallbackImage = Url.Content("~/Content/images/hero-nhatrang.png");
+    string heroImg = string.IsNullOrWhiteSpace(Model.ImageUrl) ? fallbackImage : Model.ImageUrl;
 }
 
-<section class="page-banner">
-    <div class="container">
+<section class="page-banner page-banner--editorial" style="background-image: url('@heroImg');">
+    <div class="page-banner__overlay"></div>
+    <div class="container page-banner__inner">
         <nav class="breadcrumb" aria-label="Đường dẫn">
             <a href="@Url.Action("Index", "Home")">Trang chủ</a>
             <span aria-hidden="true">/</span>
-            <a href="@Url.Action("Index", "Places")">Địa điểm</a>
+            <a href="@Url.Action("Index", "Places")">Điểm đến</a>
             <span aria-hidden="true">/</span>
             <span>@Model.PlaceName</span>
         </nav>
+        @if (Model.Category != null)
+        {
+            <span class="editorial-badge">@Model.Category.CategoryName</span>
+        }
         <h1>@Model.PlaceName</h1>
+        <p>@Model.Address</p>
     </div>
 </section>
 
 <section class="section container">
     <div class="detail-layout">
         <div class="detail-media">
-            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : Model.ImageUrl)"
-                 alt="@Model.PlaceName" />
+            <img src="@heroImg" alt="@Model.PlaceName" />
         </div>
 
         <div class="detail-info">
@@ -68,36 +75,40 @@
 
 @if (relatedPlaces != null && relatedPlaces.Any())
 {
-    <section class="section container">
-        <div class="section-header">
-            <h2>Địa điểm cùng danh mục</h2>
-            <p>Gợi ý thêm các điểm đến nổi bật khác thuộc nhóm @(Model.Category != null ? Model.Category.CategoryName : "này")</p>
-        </div>
+    <section class="section-editorial section-editorial--sand">
+        <div class="container">
+            <div class="editorial-heading">
+                <span class="section-kicker">GỢI Ý CÙNG CHỦ ĐỀ</span>
+                <h2>Địa điểm cùng danh mục</h2>
+                <p>Khám phá thêm các điểm đến nổi bật khác thuộc nhóm @(Model.Category != null ? Model.Category.CategoryName : "này").</p>
+            </div>
 
-        <div class="place-grid">
-            @foreach (var item in relatedPlaces)
-            {
-                <article class="place-card">
-                    <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
-                        <img src="@(string.IsNullOrWhiteSpace(item.ImageUrl) ? "https://placehold.co/800x500/0284c7/ffffff?text=Nha+Trang" : item.ImageUrl)"
-                             alt="@item.PlaceName"
-                             loading="lazy" />
-                    </a>
-                    <div class="place-body">
-                        <h3>
-                            <a class="place-title-link" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
-                                @item.PlaceName
-                            </a>
-                        </h3>
-                        <p class="place-address">@item.Address</p>
-                        <div class="place-footer">
-                            <a class="btn-link" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
-                                Xem chi tiết &rarr;
-                            </a>
+            <div class="place-grid">
+                @foreach (var item in relatedPlaces)
+                {
+                    string relImg = string.IsNullOrWhiteSpace(item.ImageUrl) ? fallbackImage : item.ImageUrl;
+                    <article class="place-card">
+                        <a class="place-thumb" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
+                            <img src="@relImg"
+                                 alt="@item.PlaceName"
+                                 loading="lazy" />
+                        </a>
+                        <div class="place-body">
+                            <h3>
+                                <a class="place-title-link" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
+                                    @item.PlaceName
+                                </a>
+                            </h3>
+                            <p class="place-address">@item.Address</p>
+                            <div class="place-footer">
+                                <a class="btn-link" href="@Url.Action("Details", "Places", new { id = item.PlaceId })">
+                                    Khám phá chi tiết &rarr;
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                </article>
-            }
+                    </article>
+                }
+            </div>
         </div>
     </section>
 }
