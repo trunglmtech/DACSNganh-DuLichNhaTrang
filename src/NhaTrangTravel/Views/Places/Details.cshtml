@@ -28,7 +28,34 @@
     </div>
 </section>
 
-<section class="section container">
+<nav class="article-jump-nav" aria-label="Mục lục bài viết">
+    <div class="container article-jump-nav__inner">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#di-chuyen">Di chuyển</a>
+        @if (gallery.Count > 1)
+        {
+            <a href="#thu-vien-anh">Ảnh tư liệu (@gallery.Count)</a>
+        }
+        @if (Model.SuggestedItinerary != null && Model.SuggestedItinerary.Any())
+        {
+            <a href="#lich-trinh">Lịch trình gợi ý</a>
+        }
+        @if (Model.Events != null && Model.Events.Any())
+        {
+            <a href="#su-kien">Sự kiện</a>
+        }
+        @if (Model.NearbyFood != null && Model.NearbyFood.Any())
+        {
+            <a href="#am-thuc">Ẩm thực</a>
+        }
+        @if (Model.VisitorTips != null && Model.VisitorTips.Any())
+        {
+            <a href="#kinh-nghiem">Kinh nghiệm</a>
+        }
+    </div>
+</nav>
+
+<section id="gioi-thieu" class="section container">
     <div class="quick-facts" aria-label="Thông tin nhanh">
         <div class="quick-fact">
             <span class="quick-fact__label">Giờ tham quan</span>
@@ -43,8 +70,8 @@
             <strong class="quick-fact__value">@Model.TicketInfo</strong>
         </div>
         <div class="quick-fact">
-            <span class="quick-fact__label">Cập nhật dữ liệu</span>
-            <strong class="quick-fact__value">#@place.PlaceId &bull; @place.CreatedAt.ToString("dd/MM/yyyy")</strong>
+            <span class="quick-fact__label">Thời lượng gợi ý</span>
+            <strong class="quick-fact__value">@Model.SuggestedDuration</strong>
         </div>
     </div>
 
@@ -58,6 +85,19 @@
                 <img src="@heroImg" alt="@place.PlaceName" />
                 <span class="gallery-zoom-hint">Phóng to ảnh</span>
             </button>
+
+            @if (Model.Highlights != null && Model.Highlights.Any())
+            {
+                <div class="highlights-box">
+                    <h3>Điểm nhấn nổi bật</h3>
+                    <ul class="highlights-list">
+                        @foreach (var item in Model.Highlights)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            }
         </div>
 
         <div class="detail-info">
@@ -68,8 +108,10 @@
                 </a>
             }
 
-            <h2>Giới thiệu chi tiết</h2>
-            <p class="detail-article__address"><strong>Địa chỉ:</strong> @place.Address</p>
+            <h2>Bài viết giới thiệu chi tiết</h2>
+            <p class="detail-article__address">
+                <strong>Địa chỉ:</strong> @place.Address &bull; <span>Mã #@place.PlaceId</span>
+            </p>
 
             <div class="detail-article__body">
                 @if (Model.DescriptionParagraphs != null && Model.DescriptionParagraphs.Any())
@@ -84,6 +126,14 @@
                     <p>@place.Description</p>
                 }
             </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.GettingThere))
+            {
+                <div id="di-chuyen" class="transport-box">
+                    <h3>Hướng dẫn đường đi &amp; Di chuyển</h3>
+                    <p>@Model.GettingThere</p>
+                </div>
+            }
 
             <div class="detail-actions">
                 <a href="@Url.Action("Index", "Places")" class="btn btn-primary">&larr; Quay lại danh sách</a>
@@ -132,9 +182,38 @@
     </section>
 }
 
+@if (Model.SuggestedItinerary != null && Model.SuggestedItinerary.Any())
+{
+    <section id="lich-trinh" class="section-editorial">
+        <div class="container">
+            <div class="editorial-heading">
+                <span class="section-kicker">LỊCH TRÌNH GỢI Ý</span>
+                <h2>Trải nghiệm trọn vẹn tại @place.PlaceName</h2>
+                <p>Gợi ý trình tự tham quan hợp lý giúp bạn tối ưu thời gian di chuyển và không bỏ lỡ điểm đặc sắc.</p>
+            </div>
+
+            <div class="itinerary-grid">
+                @for (int s = 0; s < Model.SuggestedItinerary.Count; s++)
+                {
+                    var step = Model.SuggestedItinerary[s];
+                    string stepNo = (s + 1).ToString("D2");
+                    <article class="itinerary-step">
+                        <div class="itinerary-step__top">
+                            <span class="itinerary-step__num">@stepNo</span>
+                            <span class="itinerary-step__time">@step.TimeSlot</span>
+                        </div>
+                        <h3>@step.Title</h3>
+                        <p>@step.Detail</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+}
+
 @if (Model.Events != null && Model.Events.Any())
 {
-    <section id="su-kien" class="section-editorial">
+    <section id="su-kien" class="section-editorial section-editorial--sand">
         <div class="container">
             <div class="editorial-heading">
                 <span class="section-kicker">SỰ KIỆN &amp; HOẠT ĐỘNG NỔI BẬT</span>
@@ -156,21 +235,42 @@
     </section>
 }
 
-@if (Model.VisitorTips != null && Model.VisitorTips.Any())
+@if ((Model.NearbyFood != null && Model.NearbyFood.Any()) || (Model.VisitorTips != null && Model.VisitorTips.Any()))
 {
-    <section id="kinh-nghiem" class="section-editorial section-editorial--sand">
+    <section id="kinh-nghiem" class="section-editorial">
         <div class="container">
-            <div class="tips-box">
-                <div class="editorial-heading">
-                    <span class="section-kicker">KINH NGHIỆM THAM QUAN</span>
-                    <h2>Lưu ý hữu ích trước khi ghé thăm</h2>
-                </div>
-                <ul class="tips-list">
-                    @foreach (var tip in Model.VisitorTips)
-                    {
-                        <li>@tip</li>
-                    }
-                </ul>
+            <div class="food-tips-grid">
+                @if (Model.NearbyFood != null && Model.NearbyFood.Any())
+                {
+                    <div id="am-thuc" class="tips-box">
+                        <div class="editorial-heading">
+                            <span class="section-kicker">ẨM THỰC QUANH KHU VỰC</span>
+                            <h2>Ăn gì gần @place.PlaceName?</h2>
+                        </div>
+                        <ul class="tips-list">
+                            @foreach (var food in Model.NearbyFood)
+                            {
+                                <li>@food</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @if (Model.VisitorTips != null && Model.VisitorTips.Any())
+                {
+                    <div class="tips-box">
+                        <div class="editorial-heading">
+                            <span class="section-kicker">KINH NGHIỆM THAM QUAN</span>
+                            <h2>Lưu ý hữu ích trước khi ghé thăm</h2>
+                        </div>
+                        <ul class="tips-list">
+                            @foreach (var tip in Model.VisitorTips)
+                            {
+                                <li>@tip</li>
+                            }
+                        </ul>
+                    </div>
+                }
             </div>
         </div>
     </section>
@@ -178,7 +278,7 @@
 
 @if (Model.RelatedPlaces != null && Model.RelatedPlaces.Any())
 {
-    <section class="section-editorial">
+    <section class="section-editorial section-editorial--sand">
         <div class="container">
             <div class="editorial-heading">
                 <span class="section-kicker">GỢI Ý CÙNG CHỦ ĐỀ</span>

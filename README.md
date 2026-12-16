@@ -8,7 +8,7 @@
 
 - **Backend:** C# (.NET Framework 4.8) — **ASP.NET MVC 5** + **Entity Framework 6**
 - **Cơ sở dữ liệu:** **Microsoft SQL Server** chuẩn hóa 3NF gồm 3 bảng cốt lõi (`Users`, `Categories`, `Places`), đầy đủ khóa chính, khóa ngoại (`FK_Places_Categories`), ràng buộc duy nhất (`UQ_Categories_Name`, `UQ_Users_Username`) và Non-Clustered Index (`IX_Places_CategoryId`)
-- **Frontend:** HTML5, CSS3 Responsive (`Playfair Display` + `Be Vietnam Pro`), JavaScript — thiết kế editorial trực quan với **11 địa điểm du lịch Nha Trang** sử dụng **45 ảnh chụp thực tế từ Wikimedia Commons** lưu cục bộ tại `src/NhaTrangTravel/Content/images/` (1 ảnh Hero, 11 ảnh thumbnail, 33 ảnh tư liệu đa góc nhìn + Lightbox, thông tin nhanh, sự kiện & kinh nghiệm tham quan)
+- **Frontend:** HTML5, CSS3 Responsive (`Playfair Display` + `Be Vietnam Pro`), JavaScript — thiết kế editorial trực quan với **18 địa điểm du lịch Nha Trang** sử dụng **73 ảnh chụp thực tế từ Wikimedia Commons** lưu cục bộ tại `src/NhaTrangTravel/Content/images/` (1 ảnh Hero, 18 ảnh thumbnail, 54 ảnh tư liệu đa góc nhìn + Lightbox, mục lục nhảy nhanh, thông tin nhanh, điểm nhấn, hướng dẫn di chuyển, lịch trình gợi ý 3 chặng, sự kiện, ẩm thực & kinh nghiệm tham quan)
 - **Thuật toán cốt lõi tự cài đặt (`PlaceAlgorithms.cs`):**
   - `LinearSearchByKeyword`: tìm kiếm địa điểm theo từ khóa trên tên và địa chỉ
   - `BinarySearchById`: tìm kiếm nhị phân theo `PlaceId` trên danh sách đã sắp xếp ($O(\log n)$)
@@ -27,13 +27,13 @@
 **Trang chủ Editorial — Hero toàn cảnh vịnh Nha Trang, Bento Grid 5 điểm đến biểu tượng & Trải nghiệm:**
 ![Trang chủ Website Du lịch Nha Trang](docs/screenshots/01_TrangChu_NhaTrangTravel.png)
 
-**Trang Danh sách, Lọc nhanh theo danh mục, Tìm kiếm & Phân trang (11 địa điểm / 2 trang):**
+**Trang Danh sách, Lọc nhanh theo danh mục, Tìm kiếm & Phân trang (18 địa điểm / 3 trang):**
 ![Trang Danh sách và Tìm kiếm Địa điểm](docs/screenshots/02_DanhSach_TimKiem_NhaTrangTravel.png)
 
-**Trang Chi tiết Bài viết (Thông tin nhanh, Bài giới thiệu nhiều đoạn) & Thư viện ảnh tư liệu + Sự kiện nổi bật:**
+**Trang Chi tiết Bài viết chuyên sâu (Mục lục nhanh, Thông tin nhanh, Điểm nhấn, 4 đoạn mô tả, Hướng dẫn di chuyển, Thư viện ảnh tư liệu, Lịch trình 3 chặng, Sự kiện, Ẩm thực & Kinh nghiệm):**
 ![Trang Chi tiết Địa điểm Du lịch](docs/screenshots/03_ChiTiet_DiaDiem_NhaTrangTravel.png)
 
-![Thư viện ảnh tư liệu thực tế và Sự kiện nổi bật](docs/screenshots/03b_ChiTiet_ThuVienAnh_SuKien.png)
+![Thư viện ảnh tư liệu thực tế và Lịch trình gợi ý](docs/screenshots/03b_ChiTiet_ThuVienAnh_SuKien.png)
 
 ### 2.2. Giao diện Responsive trên Điện thoại (`390×844`)
 
@@ -66,7 +66,7 @@ Toàn bộ sơ đồ thiết kế (`.drawio` và `.png`) được lưu trong th�
 
 ```text
 DACSNganh/
-├── database/                         # Script SQL Server (tạo bảng, index, 11 địa điểm mẫu)
+├── database/                         # Script SQL Server (tạo bảng, index, 18 địa điểm mẫu)
 │   ├── 01_CreateSchema.sql
 │   └── 02_SeedData.sql
 ├── docs/
@@ -82,7 +82,7 @@ DACSNganh/
 │   ├── NhaTrangTravel/               # Ứng dụng Web ASP.NET MVC 5
 │   │   ├── Algorithms/               # PlaceAlgorithms.cs (LinearSearch, BinarySearch, MergeSort)
 │   │   ├── App_Start/                # Cấu hình Route và Filter
-│   │   ├── Content/                  # site.css & 45 ảnh thực tế (hero, places/*.jpg, gallery/*/*.jpg)
+│   │   ├── Content/                  # site.css & 73 ảnh thực tế (hero, 18 places/*.jpg, 54 gallery/*/*.jpg)
 │   │   ├── Controllers/              # Home, Places, Account, AdminPlaces, AdminCategories
 │   │   ├── Data/                     # NhaTrangTravelDbContext (Entity Framework 6)
 │   │   ├── Models/                   # User, Category, Place, LoginViewModel, PlaceListViewModel, PlaceDetailViewModel
