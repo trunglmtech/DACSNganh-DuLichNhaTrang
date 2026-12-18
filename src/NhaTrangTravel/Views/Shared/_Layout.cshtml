@@ -7,13 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=20261218")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css?v=20261219")" />
 </head>
 @{
     bool isHome = ViewBag.IsHome is bool && (bool)ViewBag.IsHome;
+    bool hasTransparentHeader = isHome || (ViewBag.HasTransparentHeader is bool && (bool)ViewBag.HasTransparentHeader);
 }
 <body class="@(isHome ? "is-home-page" : "is-inner-page")">
-    <header id="siteHeader" class="site-header @(isHome ? "site-header--transparent" : "site-header--solid")">
+    <header id="siteHeader" class="site-header @(hasTransparentHeader ? "site-header--transparent" : "site-header--solid")">
         <div class="container header-inner">
             <a class="brand" href="@Url.Action("Index", "Home")">
                 <span class="brand-mark" aria-hidden="true"></span>
@@ -95,6 +96,6 @@
         </div>
     </footer>
 
-    <script src="@Url.Content("~/Scripts/site.js?v=20261218")"></script>
+    <script src="@Url.Content("~/Scripts/site.js?v=20261219")"></script>
 </body>
 </html>

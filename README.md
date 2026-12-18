@@ -30,10 +30,12 @@
 **Trang Danh sách, Lọc nhanh theo danh mục, Tìm kiếm & Phân trang (18 địa điểm / 3 trang):**
 ![Trang Danh sách và Tìm kiếm Địa điểm](docs/screenshots/02_DanhSach_TimKiem_NhaTrangTravel.png)
 
-**Trang Chi tiết Bài viết chuyên sâu (Mục lục nhanh, Thông tin nhanh, Điểm nhấn, 4 đoạn mô tả, Hướng dẫn di chuyển, Thư viện ảnh tư liệu, Lịch trình 3 chặng, Sự kiện, Ẩm thực & Kinh nghiệm):**
+**Trang Chi tiết Bài viết phong cách Tạp chí Du lịch (Hero Cover chữ đè ảnh + Thông tin nhanh kính mờ, Story Overlay Banner chữ đè ảnh giữa bài, Bento Gallery + Lightbox, Lịch trình 3 chặng & Sự kiện kính mờ trên nền ảnh):**
 ![Trang Chi tiết Địa điểm Du lịch](docs/screenshots/03_ChiTiet_DiaDiem_NhaTrangTravel.png)
 
-![Thư viện ảnh tư liệu thực tế và Lịch trình gợi ý](docs/screenshots/03b_ChiTiet_ThuVienAnh_SuKien.png)
+![Khối Story Overlay chữ đè ảnh tự nhiên](docs/screenshots/03b_ChiTiet_ThuVienAnh_SuKien.png)
+
+![Sự kiện kính mờ trên nền ảnh và Ẩm thực - Kinh nghiệm](docs/screenshots/03c_ChiTiet_SuKien_KinhMo.png)
 
 ### 2.2. Giao diện Responsive trên Điện thoại (`390×844`)
 
