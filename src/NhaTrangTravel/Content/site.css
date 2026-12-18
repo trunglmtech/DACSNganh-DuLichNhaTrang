@@ -1702,6 +1702,66 @@ img {
     font-size: 0.93rem;
 }
 
+.map-embed-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(14, 42, 54, 0.08);
+    margin-bottom: 24px;
+}
+
+.map-embed-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    background-color: var(--sand);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.map-embed-card__label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--crimson);
+    margin-bottom: 3px;
+}
+
+.map-embed-card__address {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ocean-deep);
+}
+
+.map-embed-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.map-embed-card__frame iframe {
+    display: block;
+    width: 100%;
+    height: 340px;
+    border: 0;
+}
+
+#gioi-thieu,
+#di-chuyen,
+#thu-vien-anh,
+#lich-trinh,
+#su-kien,
+#am-thuc,
+#kinh-nghiem {
+    scroll-margin-top: 152px;
+}
+
 .itinerary-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2432,6 +2492,20 @@ img {
 
     .bento-doc-item--lead {
         grid-column: span 1;
+    }
+
+    .map-embed-card__frame iframe {
+        height: 260px;
+    }
+
+    #gioi-thieu,
+    #di-chuyen,
+    #thu-vien-anh,
+    #lich-trinh,
+    #su-kien,
+    #am-thuc,
+    #kinh-nghiem {
+        scroll-margin-top: 90px;
     }
 
     .editorial-search {

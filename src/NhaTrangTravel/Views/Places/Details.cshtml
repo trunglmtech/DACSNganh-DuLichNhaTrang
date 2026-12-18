@@ -21,6 +21,12 @@
     string bannerStoryImg = gallery.Count > 1 ? gallery[1] : heroImg;
     string splitStoryImg = gallery.Count > 2 ? gallery[2] : (gallery.Count > 1 ? gallery[1] : heroImg);
     string eventsBgImg = gallery.Count > 3 ? gallery[3] : (gallery.Count > 1 ? gallery[gallery.Count - 1] : heroImg);
+
+    string mapQuery = place.PlaceName + ", " + place.Address;
+    string encodedMapQuery = Uri.EscapeDataString(mapQuery);
+    string mapEmbedUrl = "https://maps.google.com/maps?q=" + encodedMapQuery + "&hl=vi&z=15&output=embed";
+    string mapOpenUrl = "https://www.google.com/maps/search/?api=1&query=" + encodedMapQuery;
+    string mapDirectionsUrl = "https://www.google.com/maps/dir/?api=1&destination=" + encodedMapQuery;
 }
 
 <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
@@ -84,10 +90,7 @@
 <nav class="article-jump-nav" aria-label="Mục lục bài viết">
     <div class="container article-jump-nav__inner">
         <a href="#gioi-thieu" data-jump-link="gioi-thieu">Giới thiệu</a>
-        @if (!string.IsNullOrWhiteSpace(Model.GettingThere))
-        {
-            <a href="#di-chuyen" data-jump-link="di-chuyen">Di chuyển</a>
-        }
+        <a href="#di-chuyen" data-jump-link="di-chuyen">Địa chỉ &amp; Bản đồ</a>
         @if (gallery.Count > 1)
         {
             <a href="#thu-vien-anh" data-jump-link="thu-vien-anh">Ảnh tư liệu (@gallery.Count)</a>
@@ -119,13 +122,45 @@
                 <h2>Khám phá @place.PlaceName</h2>
                 <p class="story-dropcap">@leadParagraph</p>
 
-                @if (!string.IsNullOrWhiteSpace(Model.GettingThere))
-                {
-                    <div id="di-chuyen" class="transport-box">
-                        <h3>Hướng dẫn đường đi &amp; Di chuyển</h3>
-                        <p>@Model.GettingThere</p>
+                <div id="di-chuyen">
+                    @if (!string.IsNullOrWhiteSpace(Model.GettingThere))
+                    {
+                        <div class="transport-box">
+                            <h3>Hướng dẫn đường đi &amp; Di chuyển</h3>
+                            <p>@Model.GettingThere</p>
+                        </div>
+                    }
+
+                    <div class="map-embed-card">
+                        <div class="map-embed-card__header">
+                            <div>
+                                <span class="map-embed-card__label">BẢN ĐỒ VỊ TRÍ GOOGLE MAPS</span>
+                                <p class="map-embed-card__address">@place.PlaceName &mdash; @place.Address</p>
+                            </div>
+                            <div class="map-embed-card__actions">
+                                <a class="btn btn-primary btn-sm"
+                                   href="@mapOpenUrl"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Mở trong Maps &#8599;
+                                </a>
+                                <a class="btn btn-secondary btn-sm"
+                                   href="@mapDirectionsUrl"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Chỉ đường
+                                </a>
+                            </div>
+                        </div>
+                        <div class="map-embed-card__frame">
+                            <iframe src="@mapEmbedUrl"
+                                    title="Bản đồ vị trí @place.PlaceName"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    allowfullscreen></iframe>
+                        </div>
                     </div>
-                }
+                </div>
 
                 @if (remainingParagraphs.Count == 0)
                 {
